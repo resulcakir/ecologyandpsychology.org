@@ -4,21 +4,41 @@
   var buttons = document.querySelectorAll('[data-set-lang]');
   var input = document.getElementById('q');
   var note = document.getElementById('filter-note');
+  var titleEl = document.querySelector('title');
+  var LANG_ATTRS = ['alt', 'title', 'aria-label', 'placeholder'];
 
-  function currentLang() { return root.getAttribute('data-lang') === 'en' ? 'en' : 'tr'; }
+  // Site her acilista Ingilizce baslar. Ziyaretcinin TR/EN secimi yalniz o sekmede hatirlanir.
+  // Onceki surum dili her acilista localStorage'a yaziyordu; o kayit artik kullanilmiyor.
+  try { localStorage.removeItem('jep-lang'); } catch (e) {}
 
-  function setLang(lang) {
+  function currentLang() { return root.getAttribute('data-lang') === 'tr' ? 'tr' : 'en'; }
+
+  function setLang(lang, chosen) {
     root.setAttribute('data-lang', lang);
     root.lang = lang;
-    try { localStorage.setItem('jep-lang', lang); } catch (e) {}
+    if (chosen) {
+      try { sessionStorage.setItem('jep-lang', lang); } catch (err) {}
+      // Adreste ?lang= varsa secimle uyumlu kalsin; yenileyince secilen dil gelsin.
+      if (/[?&]lang=/.test(location.search) && window.URL && history.replaceState) {
+        var u = new URL(location.href);
+        u.searchParams.set('lang', lang);
+        history.replaceState(null, '', u.href);
+      }
+    }
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-set-lang') === lang));
     }
-    if (input) { input.placeholder = input.getAttribute('data-ph-' + lang) || input.placeholder; }
+    // data-<oznitelik>-tr / data-<oznitelik>-en tasiyan ogelerde ozniteligi dile gore degistir.
+    for (var a = 0; a < LANG_ATTRS.length; a++) {
+      var key = 'data-' + LANG_ATTRS[a] + '-' + lang;
+      var els = document.querySelectorAll('[' + key + ']');
+      for (var j = 0; j < els.length; j++) { els[j].setAttribute(LANG_ATTRS[a], els[j].getAttribute(key)); }
+    }
+    if (titleEl && titleEl.getAttribute('data-' + lang)) { document.title = titleEl.getAttribute('data-' + lang); }
     if (input && input.value) { filter(); }
   }
   for (var i = 0; i < buttons.length; i++) {
-    buttons[i].addEventListener('click', function () { setLang(this.getAttribute('data-set-lang')); });
+    buttons[i].addEventListener('click', function () { setLang(this.getAttribute('data-set-lang'), true); });
   }
 
   // Acilir menuler: biri acilinca digerleri kapanir; disariya tiklama ve Esc kapatir.
@@ -70,5 +90,5 @@
     });
   }
 
-  setLang(currentLang());
+  setLang(currentLang(), false);
 })();

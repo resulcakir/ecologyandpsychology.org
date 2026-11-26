@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="tr" data-lang="tr">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yayın Kurulu · Journal of Ecology and Psychology</title>
-  <meta name="description" content="Journal of Ecology and Psychology yayın kurulu. Ekoloji ile psikolojinin kesiştiği alanlarda hakemli, açık erişimli bir dergi; Ekomenta Derneği yayınıdır.">
+  <title data-tr="Yayın Kurulu · Journal of Ecology and Psychology" data-en="Editorial Board · Journal of Ecology and Psychology">Editorial Board · Journal of Ecology and Psychology</title>
+  <meta name="description" content="Editorial board of the Journal of Ecology and Psychology, a peer-reviewed, open-access journal on the intersection of ecology and psychology, published by the Ekomenta Association.">
   <meta name="theme-color" content="#e4e3df">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Journal of Ecology and Psychology">
@@ -22,12 +22,12 @@
   <link rel="stylesheet" href="assets/style.css">
   <script>
     (function () {
-      var l = 'tr';
+      // Site her acilista Ingilizce baslar; ?lang=tr ya da bu sekmede secilen dil bunu gecer.
+      var l = 'en';
       try {
         var q = (location.search.match(/[?&]lang=(tr|en)\b/) || [])[1];
-        var s = localStorage.getItem('jep-lang');
+        var s = sessionStorage.getItem('jep-lang');
         if (q) { l = q; } else if (s === 'tr' || s === 'en') { l = s; }
-        else if (!/^tr\b/i.test(navigator.language || '')) { l = 'en'; }
       } catch (e) {}
       document.documentElement.setAttribute('data-lang', l);
       document.documentElement.lang = l;
@@ -40,16 +40,16 @@
   <div class="wrap util__in">
     <span class="util__pub"><span lang="tr">Ekomenta Derneği yayınıdır</span><span lang="en">Published by Ekomenta Association</span></span>
     <div class="lang" role="group" aria-label="Dil / Language">
-      <button type="button" data-set-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" data-set-lang="tr" aria-pressed="false">TR</button>
       <span class="sep" aria-hidden="true">|</span>
-      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
     </div>
   </div>
 </div>
 
 <header class="band">
   <div class="wrap band__in">
-    <img class="band__cover" src="assets/img/kapak-270.jpg" width="135" height="180" alt="Journal of Ecology and Psychology kapağı">
+    <img class="band__cover" src="assets/img/kapak-270.jpg" width="135" height="180" alt="Journal of Ecology and Psychology cover" data-alt-tr="Journal of Ecology and Psychology kapağı" data-alt-en="Journal of Ecology and Psychology cover">
     <div class="band__title">
       <h1>Journal of Ecology and Psychology</h1>
       <p class="band__oa"><span lang="tr">Açık erişim</span><span lang="en">Open access</span></p>
@@ -62,7 +62,7 @@
   </div>
 </header>
 
-<nav class="jnav" aria-label="Dergi menüsü">
+<nav class="jnav" aria-label="Journal menu" data-aria-label-tr="Dergi menüsü" data-aria-label-en="Journal menu">
   <div class="wrap jnav__in">
     <details class="menu">
       <summary><span lang="tr"><span class="opt">Makaleler ve </span>Sayılar</span><span lang="en"><span class="opt">Articles &amp; </span>Issues</span></summary>
@@ -89,13 +89,13 @@
     </details>
     <form class="search" role="search" action="#kurul">
       <label class="sr" for="q"><span lang="tr">Bu dergide ara</span><span lang="en">Search in this journal</span></label>
-      <input id="q" type="search" autocomplete="off" placeholder="Bu dergide ara" data-ph-tr="Bu dergide ara" data-ph-en="Search in this journal">
-      <button type="submit" aria-label="Ara / Search">
+      <input id="q" type="search" autocomplete="off" placeholder="Search in this journal" data-placeholder-tr="Bu dergide ara" data-placeholder-en="Search in this journal">
+      <button type="submit" aria-label="Search" data-aria-label-tr="Ara" data-aria-label-en="Search">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="5.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.7 10.7L15 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
     </form>
-    <span class="navlink is-soon" title="Ocak 2027"><span lang="tr">Makale gönder</span><span lang="en">Submit your article</span> <small><span lang="tr">Ocak 2027</span><span lang="en">Jan 2027</span></small></span>
-    <span class="navlink is-soon" title="Yakında"><span lang="tr">Yazar rehberi</span><span lang="en">Guide for authors</span></span>
+    <span class="navlink is-soon" title="January 2027" data-title-tr="Ocak 2027" data-title-en="January 2027"><span lang="tr">Makale gönder</span><span lang="en">Submit your article</span> <small><span lang="tr">Ocak 2027</span><span lang="en">Jan 2027</span></small></span>
+    <span class="navlink is-soon" title="Coming soon" data-title-tr="Yakında" data-title-en="Coming soon"><span lang="tr">Yazar rehberi</span><span lang="en">Guide for authors</span></span>
   </div>
 </nav>
 
@@ -173,7 +173,7 @@
     </section>
   </div>
 
-  <aside class="side" aria-label="Dergi künyesi">
+  <aside class="side" aria-label="Journal facts" data-aria-label-tr="Dergi künyesi" data-aria-label-en="Journal facts">
     <h2><span lang="tr">Dergi künyesi</span><span lang="en">Journal facts</span></h2>
     <dl>
       <div><dt><span lang="tr">Yayıncı</span><span lang="en">Publisher</span></dt><dd><span lang="tr">Ekomenta Derneği</span><span lang="en">Ekomenta Association</span></dd></div>
