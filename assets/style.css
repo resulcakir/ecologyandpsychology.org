@@ -1,0 +1,132 @@
+/* Journal of Ecology and Psychology - tanitim sayfasi */
+:root {
+  --paper: #f6f4ee;
+  --card: #ffffff;
+  --ink: #17231f;
+  --ink-soft: #33433e;
+  --muted: #5a6863;
+  --line: #e1ddd2;
+  --green: #2e6b4e;
+  --blue: #2b5c8a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --radius: 12px;
+  --wrap: 1080px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Dil secimi: etkin olmayan dil gizlenir */
+html[data-lang="tr"] body [lang="en"] { display: none !important; }
+html[data-lang="en"] body [lang="tr"] { display: none !important; }
+
+a { color: var(--blue); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+/* Ust cubuk */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(246, 244, 238, 0.92);
+  backdrop-filter: saturate(1.2) blur(8px);
+  -webkit-backdrop-filter: saturate(1.2) blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar__inner { display: flex; align-items: center; gap: 22px; height: 64px; }
+.brand {
+  display: flex; align-items: center; gap: 10px; margin-right: auto;
+  color: var(--ink); text-decoration: none;
+  font-family: var(--serif); font-weight: 600; font-size: 1.02rem;
+}
+.brand svg { width: 40px; height: 24px; flex: none; }
+.nav { display: flex; gap: 20px; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+.nav a:hover { color: var(--ink); }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: none; }
+.lang button {
+  border: 0; background: transparent; cursor: pointer;
+  padding: 7px 13px; color: var(--muted);
+  font: 600 0.78rem/1 var(--sans); letter-spacing: 0.06em;
+}
+.lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+/* Giris */
+.hero { position: relative; overflow: hidden; padding: 96px 0 56px; }
+.hero__art { position: absolute; right: -140px; top: -40px; width: 600px; max-width: none; pointer-events: none; }
+.hero__inner { position: relative; }
+.kicker {
+  margin: 0 0 16px; color: var(--green);
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.title {
+  margin: 0; max-width: 13ch;
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1.04; letter-spacing: -0.01em;
+}
+.title em { font-style: italic; font-weight: 400; color: var(--green); }
+.lead { margin: 24px 0 0; max-width: 54ch; color: var(--ink-soft); font-size: clamp(1.06rem, 1.7vw, 1.26rem); }
+.status {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 30px;
+  padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); font-size: 0.93rem;
+}
+.status__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(46, 107, 78, 0.16); flex: none; }
+
+/* Temel bilgiler */
+.facts { padding: 0 0 64px; }
+.facts__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.fact { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.fact h3 { margin: 0 0 4px; font-size: 1rem; }
+.fact p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+/* Kurullar */
+.board { padding: 72px 0 64px; background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section-title { margin: 0 0 6px; font-family: var(--serif); font-weight: 600; font-size: clamp(1.8rem, 3.2vw, 2.4rem); }
+.section-sub { margin: 0; color: var(--muted); }
+.group { margin-top: 38px; }
+.group__title {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 14px;
+  color: var(--green); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.group__title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.person { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.person__name { display: block; font-weight: 600; }
+.person__aff { display: block; margin-top: 2px; color: var(--muted); font-size: 0.9rem; }
+.people--lead .person { padding: 18px 20px; border-color: rgba(46, 107, 78, 0.35); background: #f1f6f2; }
+.people--lead .person__name { font-family: var(--serif); font-size: 1.25rem; }
+
+/* Iletisim */
+.contact { padding: 72px 0; }
+.contact__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: start; }
+.contact p { margin: 0 0 10px; color: var(--ink-soft); }
+.mail { font-family: var(--serif); font-size: clamp(1.2rem, 2.4vw, 1.55rem); text-decoration: none; word-break: break-all; }
+.mail:hover { text-decoration: underline; }
+.publisher { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.publisher strong { display: block; font-family: var(--serif); font-size: 1.15rem; }
+
+.footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 0.88rem; }
+.footer p { margin: 0; }
+
+@media (max-width: 860px) {
+  .nav { display: none; }
+  .facts__grid { grid-template-columns: repeat(2, 1fr); }
+  .contact__grid { grid-template-columns: 1fr; }
+  .hero__art { width: 460px; right: -200px; top: -20px; }
+}
+@media (max-width: 540px) {
+  .wrap { padding: 0 18px; }
+  .brand__name { display: none; }
+  .hero { padding: 56px 0 40px; }
+  .hero__art { width: 340px; right: -170px; top: -150px; }
+  .facts__grid { grid-template-columns: 1fr; }
+  .people { grid-template-columns: 1fr; }
+}
