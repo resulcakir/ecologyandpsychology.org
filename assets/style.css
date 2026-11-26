@@ -1,132 +1,150 @@
-/* Journal of Ecology and Psychology - tanitim sayfasi */
+/* Tasarim B - Doga tarihi gravuru */
 :root {
-  --paper: #f6f4ee;
-  --card: #ffffff;
-  --ink: #17231f;
-  --ink-soft: #33433e;
-  --muted: #5a6863;
-  --line: #e1ddd2;
-  --green: #2e6b4e;
-  --blue: #2b5c8a;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
-  --radius: 12px;
-  --wrap: 1080px;
+  --paper: #f1ebdd;
+  --paper-2: #e7dfcb;
+  --ink: #29231c;
+  --muted: #6a6151;
+  --blue: #2c4a62;
+  --moss: #4d5d33;
+  --rule: rgba(41, 35, 28, 0.24);
+  --display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+  --text: "Libre Caslon Text", Georgia, serif;
+  --wrap: 1200px;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.6 var(--sans);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.62;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
-
-/* Dil secimi: etkin olmayan dil gizlenir */
+/* Kagit dokusu: tum sayfaya sabit, cok hafif */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  opacity: 0.22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .27  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
 html[data-lang="tr"] body [lang="en"] { display: none !important; }
 html[data-lang="en"] body [lang="tr"] { display: none !important; }
 
 a { color: var(--blue); }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+a:focus-visible, button:focus-visible { outline: 1px solid var(--blue); outline-offset: 3px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+.sc { font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; }
 
-/* Ust cubuk */
-.topbar {
-  position: sticky; top: 0; z-index: 10;
-  background: rgba(246, 244, 238, 0.92);
-  backdrop-filter: saturate(1.2) blur(8px);
-  -webkit-backdrop-filter: saturate(1.2) blur(8px);
-  border-bottom: 1px solid var(--line);
-}
-.topbar__inner { display: flex; align-items: center; gap: 22px; height: 64px; }
-.brand {
-  display: flex; align-items: center; gap: 10px; margin-right: auto;
-  color: var(--ink); text-decoration: none;
-  font-family: var(--serif); font-weight: 600; font-size: 1.02rem;
-}
-.brand svg { width: 40px; height: 24px; flex: none; }
-.nav { display: flex; gap: 20px; }
-.nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
-.nav a:hover { color: var(--ink); }
-.lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: none; }
+/* ---------- Ust cubuk ---------- */
+.bar { border-bottom: 3px double var(--ink); }
+.bar__inner { display: flex; align-items: center; gap: 28px; min-height: 62px; }
+.wordmark { margin-right: auto; font-family: var(--display); font-size: 1.12rem; letter-spacing: 0.01em; color: var(--ink); text-decoration: none; }
+.wordmark em { font-family: var(--text); font-size: 0.9em; color: var(--blue); }
+.nav { display: flex; gap: 24px; }
+.nav a { color: var(--ink); text-decoration: none; font-size: 0.95rem; }
+.nav a:hover { color: var(--blue); }
+.lang { display: flex; align-items: center; gap: 8px; }
+.lang span.sep { color: var(--rule); }
 .lang button {
-  border: 0; background: transparent; cursor: pointer;
-  padding: 7px 13px; color: var(--muted);
-  font: 600 0.78rem/1 var(--sans); letter-spacing: 0.06em;
+  background: none; border: 0; cursor: pointer; padding: 6px 2px;
+  font: 400 0.74rem/1 var(--text); letter-spacing: 0.2em; color: var(--muted);
+  border-bottom: 1px solid transparent;
 }
-.lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.lang button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 
-/* Giris */
-.hero { position: relative; overflow: hidden; padding: 96px 0 56px; }
-.hero__art { position: absolute; right: -140px; top: -40px; width: 600px; max-width: none; pointer-events: none; }
-.hero__inner { position: relative; }
-.kicker {
-  margin: 0 0 16px; color: var(--green);
-  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-}
+/* ---------- Giris ---------- */
+.hero { padding: clamp(48px, 7vw, 96px) 0 clamp(64px, 8vw, 112px); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.kicker { margin: 0 0 22px; color: var(--moss); }
 .title {
-  margin: 0; max-width: 13ch;
-  font-family: var(--serif); font-weight: 600;
-  font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1.04; letter-spacing: -0.01em;
+  margin: 0;
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(2.9rem, 5.6vw, 5.4rem); line-height: 1.0; letter-spacing: -0.012em;
 }
-.title em { font-style: italic; font-weight: 400; color: var(--green); }
-.lead { margin: 24px 0 0; max-width: 54ch; color: var(--ink-soft); font-size: clamp(1.06rem, 1.7vw, 1.26rem); }
-.status {
-  display: inline-flex; align-items: center; gap: 10px; margin-top: 30px;
-  padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px;
-  background: var(--card); font-size: 0.93rem;
+.title span { display: block; }
+.title em { font-family: var(--text); font-style: italic; font-size: 0.78em; color: var(--blue); padding-right: 0.08em; }
+.hero__rule { width: 72px; height: 1px; margin: 30px 0 24px; background: var(--ink); border: 0; }
+.lead { margin: 0; max-width: 34ch; font-size: clamp(1.1rem, 1.5vw, 1.28rem); font-style: italic; line-height: 1.5; }
+.facts { margin: 26px 0 0; padding: 0; list-style: none; }
+.facts li { padding: 9px 0; border-top: 1px solid var(--rule); font-size: 0.98rem; }
+.facts li:last-child { border-bottom: 1px solid var(--rule); }
+.facts strong { font-weight: 700; }
+
+.plate { margin: 0; }
+.plate__frame {
+  position: relative;
+  padding: clamp(10px, 1.4vw, 16px);
+  background: var(--paper-2);
+  border: 1px solid var(--ink);
+  box-shadow: 0 30px 60px -38px rgba(41, 35, 28, 0.55);
 }
-.status__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(46, 107, 78, 0.16); flex: none; }
+.plate__frame::after { content: ""; position: absolute; inset: 5px; border: 1px solid var(--rule); pointer-events: none; }
+.plate img { display: block; width: 100%; height: auto; filter: saturate(0.92) contrast(1.03); }
+.plate figcaption { display: flex; gap: 14px; margin-top: 14px; font-size: 0.86rem; line-height: 1.5; color: var(--muted); }
+.plate__no { flex: none; color: var(--ink); }
+.plate figcaption i { color: var(--ink); }
 
-/* Temel bilgiler */
-.facts { padding: 0 0 64px; }
-.facts__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.fact { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
-.fact h3 { margin: 0 0 4px; font-size: 1rem; }
-.fact p { margin: 0; color: var(--muted); font-size: 0.93rem; }
-
-/* Kurullar */
-.board { padding: 72px 0 64px; background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.section-title { margin: 0 0 6px; font-family: var(--serif); font-weight: 600; font-size: clamp(1.8rem, 3.2vw, 2.4rem); }
-.section-sub { margin: 0; color: var(--muted); }
-.group { margin-top: 38px; }
-.group__title {
-  display: flex; align-items: center; gap: 14px; margin: 0 0 14px;
-  color: var(--green); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+/* ---------- Bolum basliklari ---------- */
+.section-head { text-align: center; margin-bottom: clamp(32px, 4vw, 52px); }
+.section-head .sc { color: var(--moss); }
+.section-head h2 {
+  display: flex; align-items: center; justify-content: center; gap: 22px;
+  margin: 10px 0 0;
+  font-family: var(--display); font-weight: 400; font-size: clamp(2.1rem, 4vw, 3.3rem); line-height: 1.05;
 }
-.group__title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
-.person { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
-.person__name { display: block; font-weight: 600; }
-.person__aff { display: block; margin-top: 2px; color: var(--muted); font-size: 0.9rem; }
-.people--lead .person { padding: 18px 20px; border-color: rgba(46, 107, 78, 0.35); background: #f1f6f2; }
-.people--lead .person__name { font-family: var(--serif); font-size: 1.25rem; }
+.section-head h2::before, .section-head h2::after { content: ""; flex: 0 1 110px; height: 1px; background: var(--ink); }
 
-/* Iletisim */
-.contact { padding: 72px 0; }
-.contact__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: start; }
-.contact p { margin: 0 0 10px; color: var(--ink-soft); }
-.mail { font-family: var(--serif); font-size: clamp(1.2rem, 2.4vw, 1.55rem); text-decoration: none; word-break: break-all; }
-.mail:hover { text-decoration: underline; }
-.publisher { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
-.publisher strong { display: block; font-family: var(--serif); font-size: 1.15rem; }
+/* ---------- Dergi hakkinda ---------- */
+.about { padding: clamp(56px, 7vw, 96px) 0; border-top: 1px solid var(--rule); }
+.conspectus { max-width: 840px; margin: 0 auto; border-top: 1px solid var(--ink); }
+.conspectus div { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.conspectus dt { padding-top: 0.3em; color: var(--moss); }
+.conspectus dd { margin: 0; }
 
-.footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 0.88rem; }
-.footer p { margin: 0; }
+/* ---------- Yayin kurulu ---------- */
+.board { padding: clamp(56px, 7vw, 104px) 0; background: rgba(231, 223, 203, 0.55); border-top: 1px solid var(--rule); border-bottom: 3px double var(--ink); }
+.role { margin: 0 auto; max-width: 1040px; padding: 22px 0 26px; text-align: center; }
+.role + .role { border-top: 1px solid var(--rule); }
+.role h3 { margin: 0 0 16px; font-weight: 400; color: var(--moss); }
+.people { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 44px; }
+.person { width: 250px; }
+.person .name { display: block; font-size: 1.04rem; }
+.person .aff { display: block; font-size: 0.9rem; font-style: italic; color: var(--muted); }
+.role--chief .name { font-family: var(--display); font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.1; }
+.role--chief .person { width: auto; }
 
-@media (max-width: 860px) {
+/* ---------- Iletisim ---------- */
+.foot { padding: clamp(48px, 6vw, 80px) 0 32px; }
+.foot__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.4fr); gap: 40px; }
+.foot .sc { margin: 0 0 10px; color: var(--moss); }
+.foot p { margin: 0; }
+.foot__mail { font-family: var(--display); font-size: clamp(1.15rem, 1.9vw, 1.55rem); text-decoration: none; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.foot__credit { font-size: 0.88rem; color: var(--muted); }
+.foot__small { margin-top: 40px !important; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 0.86rem; color: var(--muted); text-align: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade { animation: fade 1.1s ease both; }
+  .fade.d2 { animation-delay: 0.15s; } .fade.d3 { animation-delay: 0.3s; }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+}
+
+@media (max-width: 920px) {
   .nav { display: none; }
-  .facts__grid { grid-template-columns: repeat(2, 1fr); }
-  .contact__grid { grid-template-columns: 1fr; }
-  .hero__art { width: 460px; right: -200px; top: -20px; }
+  .hero__grid { grid-template-columns: 1fr; gap: 0; }
+  .hero__text { display: contents; }
+  .hero__text .kicker { order: 1; } .hero__text .title { order: 2; }
+  .plate { order: 3; margin-top: 28px; }
+  .hero__text .hero__rule { order: 4; } .hero__text .lead { order: 5; } .hero__text .facts { order: 6; }
+  .foot__grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 540px) {
-  .wrap { padding: 0 18px; }
-  .brand__name { display: none; }
-  .hero { padding: 56px 0 40px; }
-  .hero__art { width: 340px; right: -170px; top: -150px; }
-  .facts__grid { grid-template-columns: 1fr; }
-  .people { grid-template-columns: 1fr; }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .foot__mail { white-space: normal; overflow-wrap: anywhere; }
+  .wordmark { font-size: 0.98rem; }
+  .conspectus div { grid-template-columns: 1fr; gap: 2px; }
+  .person { width: 100%; }
+  .section-head h2::before, .section-head h2::after { flex-basis: 36px; }
 }

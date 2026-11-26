@@ -5,27 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Journal of Ecology and Psychology</title>
   <meta name="description" content="Ekoloji ile psikolojinin kesiştiği alanlarda özgün araştırmalar yayımlayan, hakemli ve açık erişimli bir dergi. Ekomenta Derneği yayınıdır.">
+  <meta name="theme-color" content="#f1ebdd">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Journal of Ecology and Psychology">
   <meta property="og:description" content="Hakemli ve açık erişimli bir dergi. Ekomenta Derneği yayınıdır. İlk sayı Haziran 2027.">
   <meta property="og:url" content="https://ecologyandpsychology.org/">
-  <meta property="og:image" content="https://ecologyandpsychology.org/assets/og-image.png">
+  <meta property="og:image" content="https://ecologyandpsychology.org/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://ecologyandpsychology.org/">
-  <meta name="theme-color" content="#f6f4ee">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/libre-caslon-display-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts-caslon.css">
   <link rel="stylesheet" href="assets/style.css">
   <script>
-    // Dil: ?lang= parametresi > kayitli secim > tarayici dili (Turkce degilse Ingilizce)
     (function () {
       var l = 'tr';
       try {
         var q = (location.search.match(/[?&]lang=(tr|en)\b/) || [])[1];
         var s = localStorage.getItem('jep-lang');
-        if (q) { l = q; }
-        else if (s === 'tr' || s === 'en') { l = s; }
+        if (q) { l = q; } else if (s === 'tr' || s === 'en') { l = s; }
         else if (!/^tr\b/i.test(navigator.language || '')) { l = 'en'; }
       } catch (e) {}
       document.documentElement.setAttribute('data-lang', l);
@@ -35,12 +36,9 @@
 </head>
 <body>
 
-<header class="topbar">
-  <div class="wrap topbar__inner">
-    <a class="brand" href="#top" aria-label="Journal of Ecology and Psychology">
-      <svg viewBox="0 0 60 36" aria-hidden="true"><circle cx="20" cy="18" r="16" fill="#2e6b4e" fill-opacity=".92"/><circle cx="40" cy="18" r="16" fill="#2b5c8a" fill-opacity=".8"/></svg>
-      <span class="brand__name">Journal of Ecology and Psychology</span>
-    </a>
+<header class="bar">
+  <div class="wrap bar__inner">
+    <a class="wordmark" href="#top">Journal of Ecology <em>and</em> Psychology</a>
     <nav class="nav" aria-label="Sayfa içi">
       <a href="#dergi"><span lang="tr">Dergi</span><span lang="en">About</span></a>
       <a href="#kurullar"><span lang="tr">Kurullar</span><span lang="en">Boards</span></a>
@@ -48,149 +46,150 @@
     </nav>
     <div class="lang" role="group" aria-label="Dil / Language">
       <button type="button" data-set-lang="tr" aria-pressed="true">TR</button>
+      <span class="sep" aria-hidden="true">/</span>
       <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
     </div>
   </div>
 </header>
 
 <main id="top">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text fade">
+        <p class="kicker sc"><span lang="tr">Ekomenta Derneği yayınıdır</span><span lang="en">Published by Ekomenta Association</span></p>
+        <h1 class="title"><span>Journal of Ecology</span><span><em>and</em> Psychology</span></h1>
+        <hr class="hero__rule">
+        <p class="lead"><span lang="tr">Ekoloji ile psikolojinin kesiştiği alanlarda özgün araştırmalar yayımlayan, hakemli ve açık erişimli bir dergi.</span><span lang="en">A peer-reviewed, open access journal publishing original research at the intersection of ecology and psychology.</span></p>
+        <ul class="facts">
+          <li><span lang="tr"><strong>İlk sayı</strong> Haziran 2027 · <strong>Makale çağrısı</strong> Ocak 2027</span><span lang="en"><strong>First issue</strong> June 2027 · <strong>Call for papers</strong> January 2027</span></li>
+          <li><span lang="tr">Açık erişim · Yayın ücreti yok · Çift kör hakemlik</span><span lang="en">Open access · No publication fees · Double-blind review</span></li>
+          <li><span lang="tr">Türkçe ve İngilizce · Haziran ve Aralık sayıları</span><span lang="en">Turkish and English · June and December issues</span></li>
+        </ul>
+      </div>
 
-  <section class="hero" id="dergi">
-    <svg class="hero__art" viewBox="0 0 600 420" aria-hidden="true">
-      <circle cx="230" cy="210" r="170" fill="#2e6b4e" fill-opacity=".07" stroke="#2e6b4e" stroke-opacity=".35" stroke-width="1.5"/>
-      <circle cx="370" cy="210" r="170" fill="#2b5c8a" fill-opacity=".07" stroke="#2b5c8a" stroke-opacity=".35" stroke-width="1.5"/>
-    </svg>
-    <div class="wrap hero__inner">
-      <p class="kicker"><span lang="tr">Ekomenta Derneği yayınıdır</span><span lang="en">Published by Ekomenta Association</span></p>
-      <h1 class="title">Journal of Ecology <em>and</em> Psychology</h1>
-      <p class="lead" lang="tr">Ekoloji ile psikolojinin kesiştiği alanlarda özgün araştırmalar yayımlayan, hakemli ve açık erişimli bir dergi.</p>
-      <p class="lead" lang="en">A peer-reviewed, open access journal publishing original research at the intersection of ecology and psychology.</p>
-      <p class="status"><span class="status__dot" aria-hidden="true"></span><span lang="tr">Yayın hazırlığında · İlk sayı Haziran 2027</span><span lang="en">In preparation · First issue June 2027</span></p>
+      <figure class="plate fade d2">
+        <div class="plate__frame">
+          <img src="assets/img/humboldt-chimborazo-1400.jpg" srcset="assets/img/humboldt-chimborazo-800.jpg 800w, assets/img/humboldt-chimborazo-1400.jpg 1400w" sizes="(max-width: 920px) 100vw, 640px" width="1400" height="1126" fetchpriority="high"
+               alt="Humboldt ve Bonpland'ın 1807 tarihli Naturgemälde levhasından Chimborazo dağının kesiti; yamaçlarda yüksekliğe göre bitki adları yazılı.">
+        </div>
+        <figcaption>
+          <span class="plate__no sc"><span lang="tr">Lev. I</span><span lang="en">Pl. I</span></span>
+          <span><span lang="tr">Alexander von Humboldt ve Aimé Bonpland, <i>Naturgemälde der Anden</i>, 1807. Chimborazo'nun yamaçlarında yüksekliğe göre bitki kuşakları. Zentralbibliothek Zürich, kamu malı.</span><span lang="en">Alexander von Humboldt and Aimé Bonpland, <i>Naturgemälde der Anden</i>, 1807. Vegetation zones on Chimborazo by altitude. Zentralbibliothek Zürich, public domain.</span></span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="facts" aria-label="Temel bilgiler">
-    <div class="wrap facts__grid">
-      <div class="fact">
-        <h3><span lang="tr">Açık erişim</span><span lang="en">Open access</span></h3>
-        <p><span lang="tr">Tüm makaleler herkese ücretsiz açık.</span><span lang="en">All articles are free to read.</span></p>
-      </div>
-      <div class="fact">
-        <h3><span lang="tr">Yayın ücreti yok</span><span lang="en">No publication fees</span></h3>
-        <p><span lang="tr">Yazarlardan makale yayın ücreti alınmaz.</span><span lang="en">Authors pay no article processing charges.</span></p>
-      </div>
-      <div class="fact">
-        <h3><span lang="tr">Çift kör hakemlik</span><span lang="en">Double-blind peer review</span></h3>
-        <p><span lang="tr">Her makale en az iki bağımsız hakemce değerlendirilir.</span><span lang="en">Each manuscript is evaluated by at least two independent reviewers.</span></p>
-      </div>
-      <div class="fact">
-        <h3><span lang="tr">Türkçe ve İngilizce</span><span lang="en">Turkish and English</span></h3>
-        <p><span lang="tr">Makaleler iki dilde kabul edilir.</span><span lang="en">Manuscripts are accepted in both languages.</span></p>
-      </div>
-      <div class="fact">
-        <h3><span lang="tr">Yılda iki sayı</span><span lang="en">Two issues a year</span></h3>
-        <p><span lang="tr">Haziran ve Aralık aylarında yayımlanır.</span><span lang="en">Published in June and December.</span></p>
-      </div>
-      <div class="fact">
-        <h3><span lang="tr">Makale çağrısı</span><span lang="en">Call for papers</span></h3>
-        <p><span lang="tr">Ocak 2027'de açılıyor.</span><span lang="en">Opens in January 2027.</span></p>
-      </div>
+  <section class="about" id="dergi">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="sc"><span lang="tr">Künye</span><span lang="en">Conspectus</span></p>
+        <h2><span lang="tr">Dergi Hakkında</span><span lang="en">About the Journal</span></h2>
+      </header>
+      <dl class="conspectus">
+        <div><dt class="sc"><span lang="tr">Yayıncı</span><span lang="en">Publisher</span></dt><dd><span lang="tr">Ekomenta Derneği</span><span lang="en">Ekomenta Association</span></dd></div>
+        <div><dt class="sc"><span lang="tr">Kapsam</span><span lang="en">Scope</span></dt><dd><span lang="tr">İnsan zihni ile içinde yaşadığı çevre arasındaki ilişki; ekoloji ve psikolojinin ortak soruları</span><span lang="en">The relationship between the human mind and its environment; questions shared by ecology and psychology</span></dd></div>
+        <div><dt class="sc"><span lang="tr">Erişim</span><span lang="en">Access</span></dt><dd><span lang="tr">Açık erişim; yazardan yayın ücreti alınmaz</span><span lang="en">Open access; no article processing charges</span></dd></div>
+        <div><dt class="sc"><span lang="tr">Değerlendirme</span><span lang="en">Peer review</span></dt><dd><span lang="tr">Çift kör; her makaleye en az iki bağımsız hakem</span><span lang="en">Double-blind; at least two independent reviewers</span></dd></div>
+        <div><dt class="sc"><span lang="tr">Diller</span><span lang="en">Languages</span></dt><dd><span lang="tr">Türkçe ve İngilizce</span><span lang="en">Turkish and English</span></dd></div>
+        <div><dt class="sc"><span lang="tr">Yayın sıklığı</span><span lang="en">Frequency</span></dt><dd><span lang="tr">Yılda iki sayı: Haziran ve Aralık</span><span lang="en">Two issues a year: June and December</span></dd></div>
+        <div><dt class="sc"><span lang="tr">İlk sayı</span><span lang="en">First issue</span></dt><dd><span lang="tr">Haziran 2027; makale çağrısı Ocak 2027'de açılıyor</span><span lang="en">June 2027; call for papers opens in January 2027</span></dd></div>
+      </dl>
     </div>
   </section>
 
   <section class="board" id="kurullar">
     <div class="wrap">
-      <h2 class="section-title"><span lang="tr">Yayın Kurulu</span><span lang="en">Editorial Board</span></h2>
-      <p class="section-sub"><span lang="tr">Derginin editörleri, hakem ve danışma kurulları.</span><span lang="en">Editors, reviewer board and advisory board of the journal.</span></p>
+      <header class="section-head">
+        <p class="sc"><span lang="tr">Künye</span><span lang="en">Masthead</span></p>
+        <h2><span lang="tr">Yayın Kurulu</span><span lang="en">Editorial Board</span></h2>
+      </header>
 
-      <div class="group">
-        <h3 class="group__title"><span lang="tr">Baş Editör</span><span lang="en">Editor-in-Chief</span></h3>
-        <ul class="people people--lead">
-          <li class="person"><span class="person__name">Dr. Feyruz Usluoğlu</span></li>
+      <div class="role role--chief">
+        <h3 class="sc"><span lang="tr">Baş Editör</span><span lang="en">Editor-in-Chief</span></h3>
+        <ul class="people"><li class="person"><span class="name">Dr. Feyruz Usluoğlu</span></li></ul>
+      </div>
+
+      <div class="role">
+        <h3 class="sc"><span lang="tr">Editörler</span><span lang="en">Editors</span></h3>
+        <ul class="people">
+          <li class="person"><span class="name">Prof. Dr. Meral Atıcı</span><span class="aff"><span lang="tr">Çukurova Üniversitesi</span><span lang="en">Çukurova University</span></span></li>
+          <li class="person"><span class="name"><span lang="tr">Doç. Dr.</span><span lang="en">Assoc. Prof. Dr.</span> Emre Han Alpay</span><span class="aff"><span lang="tr">Mersin Üniversitesi</span><span lang="en">Mersin University</span></span></li>
         </ul>
       </div>
 
-      <div class="group">
-        <h3 class="group__title"><span lang="tr">Editörler</span><span lang="en">Editors</span></h3>
+      <div class="role">
+        <h3 class="sc"><span lang="tr">Hakem Kurulu</span><span lang="en">Reviewer Board</span></h3>
         <ul class="people">
-          <li class="person"><span class="person__name">Prof. Dr. Meral Atıcı</span><span class="person__aff"><span lang="tr">Çukurova Üniversitesi</span><span lang="en">Çukurova University</span></span></li>
-          <li class="person"><span class="person__name"><span lang="tr">Doç. Dr.</span><span lang="en">Assoc. Prof. Dr.</span> Emre Han Alpay</span><span class="person__aff"><span lang="tr">Mersin Üniversitesi</span><span lang="en">Mersin University</span></span></li>
+          <li class="person"><span class="name"><span lang="tr">Doç. Dr.</span><span lang="en">Assoc. Prof. Dr.</span> Emrah Keser</span><span class="aff"><span lang="tr">TED Üniversitesi</span><span lang="en">TED University</span></span></li>
+          <li class="person"><span class="name"><span lang="tr">Doç. Dr.</span><span lang="en">Assoc. Prof. Dr.</span> Canan Çitil</span><span class="aff"><span lang="tr">Sivas Cumhuriyet Üniversitesi</span><span lang="en">Sivas Cumhuriyet University</span></span></li>
+          <li class="person"><span class="name"><span lang="tr">Doç. Dr.</span><span lang="en">Assoc. Prof. Dr.</span> Gamze Ülker Tümlü</span><span class="aff"><span lang="tr">Anadolu Üniversitesi</span><span lang="en">Anadolu University</span></span></li>
+          <li class="person"><span class="name">Dr. Tuğçenaz Elcil</span><span class="aff"><span lang="tr">Toros Üniversitesi</span><span lang="en">Toros University</span></span></li>
+          <li class="person"><span class="name">Dr. Tuğçe Tezer</span><span class="aff"><span lang="tr">Mimar Sinan Güzel Sanatlar Üniversitesi</span><span lang="en">Mimar Sinan Fine Arts University</span></span></li>
+          <li class="person"><span class="name">Dr. Gülşen Filazoğlu Çokluk</span><span class="aff"><span lang="tr">Toros Üniversitesi</span><span lang="en">Toros University</span></span></li>
+          <li class="person"><span class="name">Dr. Filiz Çömez Polat</span><span class="aff"><span lang="tr">Çukurova Üniversitesi</span><span lang="en">Çukurova University</span></span></li>
+          <li class="person"><span class="name">Dr. Orhan Yoncalık</span><span class="aff"><span lang="tr">Sivas Cumhuriyet Üniversitesi</span><span lang="en">Sivas Cumhuriyet University</span></span></li>
+          <li class="person"><span class="name">Dr. Begüm Eser</span><span class="aff"><span lang="tr">Toros Üniversitesi</span><span lang="en">Toros University</span></span></li>
+          <li class="person"><span class="name"><span lang="tr">Uzm. Dr.</span><span lang="en">Dr.</span> Fatma Özdemir</span><span class="aff"><span lang="tr">Mersin Üniversitesi · Halk Sağlığı Uzmanı</span><span lang="en">Mersin University · Public Health Specialist</span></span></li>
+          <li class="person"><span class="name">Dr. Dilaram Billur Çelik Örnek</span><span class="aff"><span lang="tr">İstanbul Kent Üniversitesi</span><span lang="en">İstanbul Kent University</span></span></li>
         </ul>
       </div>
 
-      <div class="group">
-        <h3 class="group__title"><span lang="tr">Hakem Kurulu</span><span lang="en">Reviewer Board</span></h3>
+      <div class="role">
+        <h3 class="sc"><span lang="tr">Dil Editörleri</span><span lang="en">Language Editors</span></h3>
         <ul class="people">
-          <li class="person"><span class="person__name"><span lang="tr">Doç. Dr.</span><span lang="en">Assoc. Prof. Dr.</span> Emrah Keser</span><span class="person__aff"><span lang="tr">TED Üniversitesi</span><span lang="en">TED University</span></span></li>
-          <li class="person"><span class="person__name"><span lang="tr">Doç. Dr.</span><span lang="en">Assoc. Prof. Dr.</span> Canan Çitil</span><span class="person__aff"><span lang="tr">Sivas Cumhuriyet Üniversitesi</span><span lang="en">Sivas Cumhuriyet University</span></span></li>
-          <li class="person"><span class="person__name"><span lang="tr">Doç. Dr.</span><span lang="en">Assoc. Prof. Dr.</span> Gamze Ülker Tümlü</span><span class="person__aff"><span lang="tr">Anadolu Üniversitesi</span><span lang="en">Anadolu University</span></span></li>
-          <li class="person"><span class="person__name">Dr. Tuğçenaz Elcil</span><span class="person__aff"><span lang="tr">Toros Üniversitesi</span><span lang="en">Toros University</span></span></li>
-          <li class="person"><span class="person__name">Dr. Tuğçe Tezer</span><span class="person__aff"><span lang="tr">Mimar Sinan Güzel Sanatlar Üniversitesi</span><span lang="en">Mimar Sinan Fine Arts University</span></span></li>
-          <li class="person"><span class="person__name">Dr. Gülşen Filazoğlu Çokluk</span><span class="person__aff"><span lang="tr">Toros Üniversitesi</span><span lang="en">Toros University</span></span></li>
-          <li class="person"><span class="person__name">Dr. Filiz Çömez Polat</span><span class="person__aff"><span lang="tr">Çukurova Üniversitesi</span><span lang="en">Çukurova University</span></span></li>
-          <li class="person"><span class="person__name">Dr. Orhan Yoncalık</span><span class="person__aff"><span lang="tr">Sivas Cumhuriyet Üniversitesi</span><span lang="en">Sivas Cumhuriyet University</span></span></li>
-          <li class="person"><span class="person__name">Dr. Begüm Eser</span><span class="person__aff"><span lang="tr">Toros Üniversitesi</span><span lang="en">Toros University</span></span></li>
-          <li class="person"><span class="person__name"><span lang="tr">Uzm. Dr.</span><span lang="en">Dr.</span> Fatma Özdemir</span><span class="person__aff"><span lang="tr">Mersin Üniversitesi · Halk Sağlığı Uzmanı</span><span lang="en">Mersin University · Public Health Specialist</span></span></li>
-          <li class="person"><span class="person__name">Dr. Dilaram Billur Çelik Örnek</span><span class="person__aff"><span lang="tr">İstanbul Kent Üniversitesi</span><span lang="en">İstanbul Kent University</span></span></li>
+          <li class="person"><span class="name">Dr. Ece Yolcu</span><span class="aff"><span lang="tr">Çukurova Üniversitesi</span><span lang="en">Çukurova University</span></span></li>
         </ul>
       </div>
 
-      <div class="group">
-        <h3 class="group__title"><span lang="tr">Dil Editörleri</span><span lang="en">Language Editors</span></h3>
+      <div class="role">
+        <h3 class="sc"><span lang="tr">İstatistik ve Yöntem Editörleri</span><span lang="en">Statistics and Methods Editors</span></h3>
         <ul class="people">
-          <li class="person"><span class="person__name">Dr. Ece Yolcu</span><span class="person__aff"><span lang="tr">Çukurova Üniversitesi</span><span lang="en">Çukurova University</span></span></li>
+          <li class="person"><span class="name">Dr. Mehmet Şimşek</span><span class="aff"><span lang="tr">Millî Eğitim Bakanlığı, Mersin</span><span lang="en">Ministry of National Education, Mersin</span></span></li>
+          <li class="person"><span class="name"><span lang="tr">Arş. Gör.</span><span lang="en">Res. Asst.</span> Resul Çakır</span><span class="aff"><span lang="tr">Toros Üniversitesi</span><span lang="en">Toros University</span></span></li>
         </ul>
       </div>
 
-      <div class="group">
-        <h3 class="group__title"><span lang="tr">İstatistik ve Yöntem Editörleri</span><span lang="en">Statistics and Methods Editors</span></h3>
+      <div class="role">
+        <h3 class="sc"><span lang="tr">Danışma Kurulu</span><span lang="en">Advisory Board</span></h3>
         <ul class="people">
-          <li class="person"><span class="person__name">Dr. Mehmet Şimşek</span><span class="person__aff"><span lang="tr">Millî Eğitim Bakanlığı, Mersin</span><span lang="en">Ministry of National Education, Mersin</span></span></li>
-          <li class="person"><span class="person__name"><span lang="tr">Arş. Gör.</span><span lang="en">Res. Asst.</span> Resul Çakır</span><span class="person__aff"><span lang="tr">Toros Üniversitesi</span><span lang="en">Toros University</span></span></li>
+          <li class="person"><span class="name">Prof. Dr. Ünsal Yetim</span><span class="aff"><span lang="tr">Toros Üniversitesi</span><span lang="en">Toros University</span></span></li>
+          <li class="person"><span class="name">Prof. Dr. Halis Dokgöz</span><span class="aff"><span lang="tr">Mersin Üniversitesi</span><span lang="en">Mersin University</span></span></li>
+          <li class="person"><span class="name">Prof. Dr. Betül Bakar</span><span class="aff"><span lang="tr">Çukurova Üniversitesi</span><span lang="en">Çukurova University</span></span></li>
+          <li class="person"><span class="name">Prof. Dr. Neşe Cabaroğlu</span><span class="aff"><span lang="tr">Çukurova Üniversitesi</span><span lang="en">Çukurova University</span></span></li>
+          <li class="person"><span class="name">Prof. Dr. Cristina Cabras</span><span class="aff"><span lang="tr">University of Cagliari, İtalya</span><span lang="en">University of Cagliari, Italy</span></span></li>
+          <li class="person"><span class="name">Prof. Dr. Esra Ummak</span><span class="aff"><span lang="tr">VID Specialized University, Norveç</span><span lang="en">VID Specialized University, Norway</span></span></li>
         </ul>
       </div>
 
-      <div class="group">
-        <h3 class="group__title"><span lang="tr">Danışma Kurulu</span><span lang="en">Advisory Board</span></h3>
+      <div class="role">
+        <h3 class="sc"><span lang="tr">Sekreterya</span><span lang="en">Editorial Office</span></h3>
         <ul class="people">
-          <li class="person"><span class="person__name">Prof. Dr. Ünsal Yetim</span><span class="person__aff"><span lang="tr">Toros Üniversitesi</span><span lang="en">Toros University</span></span></li>
-          <li class="person"><span class="person__name">Prof. Dr. Halis Dokgöz</span><span class="person__aff"><span lang="tr">Mersin Üniversitesi</span><span lang="en">Mersin University</span></span></li>
-          <li class="person"><span class="person__name">Prof. Dr. Betül Bakar</span><span class="person__aff"><span lang="tr">Çukurova Üniversitesi</span><span lang="en">Çukurova University</span></span></li>
-          <li class="person"><span class="person__name">Prof. Dr. Neşe Cabaroğlu</span><span class="person__aff"><span lang="tr">Çukurova Üniversitesi</span><span lang="en">Çukurova University</span></span></li>
-          <li class="person"><span class="person__name">Prof. Dr. Cristina Cabras</span><span class="person__aff"><span lang="tr">University of Cagliari, İtalya</span><span lang="en">University of Cagliari, Italy</span></span></li>
-          <li class="person"><span class="person__name">Prof. Dr. Esra Ummak</span><span class="person__aff"><span lang="tr">VID Specialized University, Norveç</span><span lang="en">VID Specialized University, Norway</span></span></li>
-        </ul>
-      </div>
-
-      <div class="group">
-        <h3 class="group__title"><span lang="tr">Sekreterler</span><span lang="en">Editorial Secretaries</span></h3>
-        <ul class="people">
-          <li class="person"><span class="person__name">Elif Aybike Balık</span></li>
-          <li class="person"><span class="person__name">Yasemin Kübra Tatar</span></li>
+          <li class="person"><span class="name">Elif Aybike Balık</span></li>
+          <li class="person"><span class="name">Yasemin Kübra Tatar</span></li>
         </ul>
       </div>
     </div>
   </section>
-
-  <section class="contact" id="iletisim">
-    <div class="wrap contact__grid">
-      <div>
-        <h2 class="section-title"><span lang="tr">İletişim</span><span lang="en">Contact</span></h2>
-        <p><span lang="tr">Dergiyle ilgili sorularınız için:</span><span lang="en">For questions about the journal:</span></p>
-        <a class="mail" href="mailto:editor@ecologyandpsychology.org">editor@ecologyandpsychology.org</a>
-      </div>
-      <div class="publisher">
-        <span lang="tr">Yayıncı</span><span lang="en">Publisher</span>
-        <strong><span lang="tr">Ekomenta Derneği</span><span lang="en">Ekomenta Association</span></strong>
-      </div>
-    </div>
-  </section>
-
 </main>
 
-<footer class="footer">
+<footer class="foot" id="iletisim">
   <div class="wrap">
-    <p><span lang="tr">© 2026 Ekomenta Derneği. Bu sayfa derginin tanıtım sayfasıdır; makale gönderim sistemi 2027 başında açılacaktır.</span><span lang="en">© 2026 Ekomenta Association. This is the journal's introductory page; the submission system will open in early 2027.</span></p>
+    <div class="foot__grid">
+      <div>
+        <p class="sc"><span lang="tr">İletişim</span><span lang="en">Contact</span></p>
+        <a class="foot__mail" href="mailto:editor@ecologyandpsychology.org">editor@ecologyandpsychology.org</a>
+      </div>
+      <div>
+        <p class="sc"><span lang="tr">Yayıncı</span><span lang="en">Publisher</span></p>
+        <p><span lang="tr">Ekomenta Derneği</span><span lang="en">Ekomenta Association</span></p>
+      </div>
+      <div>
+        <p class="sc"><span lang="tr">Görsel</span><span lang="en">Image</span></p>
+        <p class="foot__credit"><span lang="tr">Humboldt ve Bonpland, <i>Naturgemälde der Anden</i> (1807). Zentralbibliothek Zürich, <a href="https://commons.wikimedia.org/wiki/File:Zentralbibliothek_Z%C3%BCrich_-_Ideen_zu_einer_Geographie_der_Pflanzen_nebst_einem_Naturgem%C3%A4lde_der_Tropenl%C3%A4nder_-_000012142.jpg">Wikimedia Commons</a>, kamu malı.</span><span lang="en">Humboldt and Bonpland, <i>Naturgemälde der Anden</i> (1807). Zentralbibliothek Zürich, <a href="https://commons.wikimedia.org/wiki/File:Zentralbibliothek_Z%C3%BCrich_-_Ideen_zu_einer_Geographie_der_Pflanzen_nebst_einem_Naturgem%C3%A4lde_der_Tropenl%C3%A4nder_-_000012142.jpg">Wikimedia Commons</a>, public domain.</span></p>
+      </div>
+    </div>
+    <p class="foot__small"><span lang="tr">© 2026 Ekomenta Derneği. Makale gönderim sistemi 2027 başında açılacaktır.</span><span lang="en">© 2026 Ekomenta Association. The submission system will open in early 2027.</span></p>
   </div>
 </footer>
 
