@@ -23,6 +23,7 @@ a { color: var(--accent); }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
 
 /* Ust ince cubuk */
 .util { border-bottom: 1px solid var(--line); font-size: 14px; }
@@ -94,8 +95,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .grp + .grp { margin-top: 46px; }
 .grp h3 { margin: 0 0 26px; font-size: 21px; font-weight: 400; line-height: 1.3; color: var(--ink); }
 .mems { list-style: none; margin: 0; padding: 0; }
-.mem { padding-left: 72px; margin: 0 0 26px; }
+.mem { position: relative; padding-left: 72px; margin: 0 0 26px; }
 .mem p { margin: 0; }
+/* Fotografli uye: fotograf soldaki 72 px'lik bosluga oturur, metin hizasi degismez. */
+.mem--photo { min-height: 56px; display: flex; flex-direction: column; justify-content: center; }
+.mem__photo { position: absolute; left: 0; top: 0; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: var(--soft); box-shadow: 0 0 0 1px rgba(0, 0, 0, .06); }
 .mem__name { font-size: 18px; line-height: 1.35; color: var(--ink); }
 .mem__aff { margin-top: 6px !important; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
 .mem__int { margin-top: 6px !important; font-size: 15px; line-height: 1.45; color: var(--muted); }
@@ -132,6 +136,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .main { padding: 28px 0 24px; }
   .side { padding: 28px 0 40px; border-right: 0; border-top: 1px solid var(--line); }
   .mem { padding-left: 0; }
+  .mem--photo { padding-left: 68px; }
   .empty { padding-left: 0; }
   .foot__in { grid-template-columns: 1fr; gap: 22px; }
 }
